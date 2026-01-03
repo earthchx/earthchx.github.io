@@ -1,0 +1,56 @@
+---
+import { Icon } from 'astro-icon/components';
+import ScrollIndicator from './ScrollIndicator.astro';
+import ThreeScene from './ThreeScene.astro';
+---
+
+<section id="hero" class="relative z-10 min-h-screen flex items-center justify-center">
+        
+    <div class="w-full max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      
+      <div class="flex flex-col items-start text-left space-y-6 pt-20 lg:pt-0">
+        
+      <span class="text-blue-300/90 font-medium tracking-wider text-lg">
+        Hi, I'm
+      </span>
+
+      <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight">
+        <span class="bg-clip-text text-transparent bg-[linear-gradient(to_right,var(--color-white),var(--color-blue-200),var(--color-white))] bg-size-[200%_auto] md:animate-gradient-flow md:drop-shadow-xl">
+          Chanarat <br class="hidden lg:block" /> Thongin
+        </span>
+      </h1>
+
+      <div class="flex items-center h-10 sm:h-12">
+         <span class="text-xl sm:text-2xl lg:text-3xl text-blue-100 font-mono overflow-hidden whitespace-nowrap border-r-4 border-blue-400 pr-1 animate-typing-blink">
+          Software Developer
+         </span>
+      </div>
+
+      <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-lg opacity-0 animate-fade-in-up" style="animation-delay: 0.2s;">
+        I'm passionate about coding, building software, and constantly exploring new technologies and tools to solve real-world problems.
+      </p>
+
+      <div class="flex items-center gap-6 mt-4 opacity-0 animate-fade-in-up" style="animation-delay: 0.4s;">
+        
+        <a href="https://github.com/earthchx" target="_blank" aria-label="GitHub"
+           class="group relative p-4 rounded-full bg-white/5 border border-white/10 text-slate-300 transition-all duration-300 hover:scale-110 hover:bg-white/10 hover:text-white hover:border-white/30 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+            <Icon name="lucide:github" class="w-7 h-7" />
+          </a>
+
+          <a href="https://linkedin.com/in/chanarat-thongin" target="_blank" aria-label="LinkedIn"
+             class="group relative p-4 rounded-full bg-white/5 border border-white/10 text-slate-300 transition-all duration-300 hover:scale-110 hover:bg-[#0077b5]/20 hover:text-[#0a66c2] hover:border-[#0a66c2]/50 hover:shadow-[0_0_20px_rgba(10,102,194,0.4)]">
+            <Icon name="lucide:linkedin" class="w-7 h-7" />
+          </a>
+
+        </div>
+      </div>
+
+      <div class="hidden lg:flex items-center justify-center h-full min-h-125 relative opacity-0 animate-fade-in-up" style="animation-delay: 1.2s;">
+          <ThreeScene />
+      </div>
+      
+    </div>
+
+    <ScrollIndicator />
+
+  </section>

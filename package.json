@@ -1,5 +1,5 @@
 {
-  "name": "my-astro-project-using-bun",
+  "name": "personal-website",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -9,10 +9,17 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.13",
-    "@astrojs/rss": "^4.0.14",
     "@astrojs/sitemap": "^3.6.0",
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@iconify-json/lucide": "^1.2.82",
+    "@iconify-json/simple-icons": "^1.2.64",
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/three": "^0.182.0",
     "astro": "^5.16.6",
-    "sharp": "^0.34.3"
+    "astro-icon": "^1.1.5",
+    "sharp": "^0.34.3",
+    "tailwindcss": "^4.1.18",
+    "three": "^0.182.0"
   }
 }

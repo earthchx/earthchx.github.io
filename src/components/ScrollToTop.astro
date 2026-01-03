@@ -1,0 +1,55 @@
+---
+// src/components/ScrollToTop.astro
+import { Icon } from 'astro-icon/components';
+---
+<button
+  id="scroll-to-top-btn"
+  aria-label="Scroll to top"
+  class="fixed bottom-8 right-8 z-9999 items-center justify-center w-14 h-14 rounded-full border border-slate-700 bg-slate-900/90 md:bg-slate-800/80 text-blue-400 md:backdrop-blur-md md:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all duration-500 ease-in-out opacity-0 translate-y-10 pointer-events-none hover:bg-slate-700 hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] hover:-translate-y-1 hover:text-blue-300 focus:outline-none cursor-pointer hidden"
+>
+  <Icon name="lucide:chevron-up" class="w-6 h-6 animate-pulse" />
+</button>
+
+<script is:inline>
+  (function() {
+    const scrollBtn = document.getElementById('scroll-to-top-btn');
+    
+    if (!scrollBtn) return;
+
+    // เอา class hidden ออก เพื่อเตรียมพร้อม
+    scrollBtn.classList.remove('hidden');
+    scrollBtn.classList.add('flex');
+
+    let isTicking = false;
+
+    const toggleScrollBtn = () => {
+      if (!isTicking) {
+        window.requestAnimationFrame(() => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          
+          if (scrollTop > 200) {
+            // Show
+            scrollBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            scrollBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          } else {
+            // Hide
+            scrollBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            scrollBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          }
+          isTicking = false;
+        });
+        isTicking = true;
+      }
+    };
+
+    const scrollToTop = () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('scroll', toggleScrollBtn);
+    scrollBtn.addEventListener('click', scrollToTop);
+    
+    // Check on load
+    toggleScrollBtn();
+  })();
+</script>

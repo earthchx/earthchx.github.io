@@ -1,0 +1,139 @@
+---
+---
+<div id="three-container" class="w-full h-full min-h-125 flex items-center justify-center relative z-10"></div>
+
+<script>
+  const initThree = async () => {
+    const container = document.getElementById('three-container');
+    if (!container) return;
+
+    // Optimization: Don't load Three.js on mobile (where container is hidden)
+    // This saves significant JS execution time and bandwidth
+    if (container.offsetParent === null) return;
+
+    // Dynamic import to reduce initial bundle size
+    const THREE = await import('three');
+
+    // Scene setup
+    const scene = new THREE.Scene();
+    
+    // Camera setup
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+    camera.position.set(0, 0, 12);
+
+    // Renderer setup
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    container.appendChild(renderer.domElement);
+
+    // Groups for animation hierarchy
+    const tiltGroup = new THREE.Group();
+    const spinGroup = new THREE.Group();
+    scene.add(tiltGroup);
+    tiltGroup.add(spinGroup);
+
+    // Create Rounded Cube (Modern Minimal)
+    const size = 3.5;
+    const radius = 0.5;
+    
+    const createRoundedRect = (width: number, height: number, radius: number) => {
+        const shape = new THREE.Shape();
+        const x = -width / 2;
+        const y = -height / 2;
+        
+        shape.moveTo(x, y + radius);
+        shape.lineTo(x, y + height - radius);
+        shape.quadraticCurveTo(x, y + height, x + radius, y + height);
+        shape.lineTo(x + width - radius, y + height);
+        shape.quadraticCurveTo(x + width, y + height, x + width, y + height - radius);
+        shape.lineTo(x + width, y + radius);
+        shape.quadraticCurveTo(x + width, y, x + width - radius, y);
+        shape.lineTo(x + radius, y);
+        shape.quadraticCurveTo(x, y, x, y + radius);
+        
+        return shape;
+    };
+
+    const shape = createRoundedRect(size, size, radius);
+    
+    // Extrude to make it a cube
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth: size - 0.4, // Subtract bevel thickness (0.2 * 2) to keep it roughly cubic
+        bevelEnabled: true,
+        bevelSegments: 10,
+        steps: 1,
+        bevelSize: 0.2,
+        bevelThickness: 0.2
+    });
+    
+    // Center the geometry
+    geometry.center();
+
+    // Material - Clean Minimal Glass
+    const material = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      metalness: 0.1,
+      roughness: 0.05,
+      transmission: 0.95,
+      thickness: 2.5,
+      ior: 1.5,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.0,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 1.0
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+    spinGroup.add(mesh);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 2);
+    dirLight.position.set(5, 5, 10);
+    scene.add(dirLight);
+    
+    const backLight = new THREE.DirectionalLight(0xa5b4fc, 1.5); // Soft blue/indigo backlight
+    backLight.position.set(-5, -5, -5);
+    scene.add(backLight);
+
+    // Initial Tilt Configuration
+    tiltGroup.rotation.set(0.4, 0, 0.2); // Tilted axis
+
+    // Animation Loop
+    const animate = () => {
+      requestAnimationFrame(animate);
+
+      // Seamless Loop: Spin around the local Y axis
+      spinGroup.rotation.y += 0.005;
+
+      // Gentle floating animation for the whole assembly
+      const time = Date.now() * 0.001;
+      tiltGroup.position.y = Math.sin(time) * 0.1;
+      
+      renderer.render(scene, camera);
+    };
+
+    animate();
+
+    // Handle Resize
+    window.addEventListener('resize', () => {
+      if (!container) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+  };
+
+  // Defer initialization to prioritize LCP
+  if ('requestIdleCallback' in window) {
+    (window as any).requestIdleCallback(initThree);
+  } else {
+    setTimeout(initThree, 100);
+  }
+</script>

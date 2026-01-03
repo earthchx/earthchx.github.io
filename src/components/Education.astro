@@ -1,0 +1,26 @@
+---
+import { Icon } from 'astro-icon/components';
+import { education } from '../data/education';
+---
+
+<section id="education" class="relative z-10 w-full max-w-5xl mx-auto px-6 py-24" style="content-visibility: auto; contain-intrinsic-size: 1px 600px;">
+    <h2 class="text-4xl font-bold text-center mb-16 text-transparent bg-clip-text bg-linear-to-r from-blue-200 to-white">
+      Education
+    </h2>
+
+    <div class="flex flex-col items-center gap-8">
+      {education.map((edu) => (
+        <div class="w-full max-w-2xl group relative p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-blue-400/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <Icon name={edu.icon} class="w-8 h-8 text-blue-300" />
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">{edu.institution}</h3>
+          <div class="text-blue-300 font-medium mb-4">{edu.degree}</div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            {edu.description}
+          </p>
+          <span class="px-4 py-1 rounded-full bg-white/5 text-slate-300 text-sm font-mono border border-white/10">{edu.period}</span>
+        </div>
+      ))}
+    </div>
+  </section>

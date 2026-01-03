@@ -1,0 +1,59 @@
+---
+import { Icon } from 'astro-icon/components';
+import { techStack } from '../data/skills';
+---
+
+<section id="skills" class="relative z-10 w-full py-20 overflow-hidden" style="content-visibility: auto; contain-intrinsic-size: 1px 200px;">
+    <div class="max-w-7xl mx-auto px-6 mb-12 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-200 to-white mb-4">
+        Tech Stack & Skills
+      </h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">
+        Technologies I use to build high-performance applications.
+      </p>
+    </div>
+
+    <div class="relative w-full overflow-hidden">
+      <!-- Gradient Masks -->
+      <div class="absolute left-0 top-0 bottom-0 w-20 md:w-40 bg-linear-to-r from-gray-950 to-transparent z-20"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-linear-to-l from-gray-950 to-transparent z-20"></div>
+
+      <!-- Marquee Container -->
+      <div class="flex w-max animate-marquee">
+        {
+          Array.from({ length: 4 }).map(() => (
+            <div class="flex items-center gap-8 md:gap-16 px-4 md:px-8">
+              {techStack.map((tech) => (
+                <div class="group flex flex-col items-center gap-2 transition-all duration-300 hover:scale-110">
+                  <div 
+                    class="p-4 rounded-2xl bg-white/5 border border-white/10 transition-all duration-300 group-hover:bg-(--hover-bg) group-hover:border-(--hover-border) group-hover:shadow-[0_0_20px_var(--hover-shadow)]"
+                    style={{
+                      '--hover-bg': `${tech.color}1a`,
+                      '--hover-border': `${tech.color}80`,
+                      '--hover-shadow': `${tech.color}4d`,
+                    }}
+                  >
+                    <Icon 
+                      name={tech.icon} 
+                      class="w-10 h-10 text-slate-400 transition-colors group-hover:text-(--hover-text)" 
+                      style={{
+                        '--hover-text': tech.color
+                      }}
+                    />
+                  </div>
+                  <span 
+                    class="text-sm font-mono text-slate-500 transition-colors group-hover:text-(--hover-text)"
+                    style={{
+                      '--hover-text': tech.color
+                    }}
+                  >
+                    {tech.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
