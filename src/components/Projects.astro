@@ -1,6 +1,11 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { projects } from '../data/projects';
+import snipScreenshot from '../assets/snip_screenshot.png';
+
+const imageMap: Record<string, ImageMetadata> = {
+  '/src/assets/snip_screenshot.png': snipScreenshot,
+};
 ---
 
 <section id="projects" class="relative z-10 w-full max-w-7xl mx-auto px-6 py-24" style="content-visibility: auto; contain-intrinsic-size: 1px 1000px;">
@@ -14,9 +19,18 @@ import { projects } from '../data/projects';
           <div class="aspect-video w-full bg-slate-800/50 relative overflow-hidden">
             <div class="absolute inset-0 bg-linear-to-t from-gray-950 via-transparent to-transparent z-10"></div>
             <!-- Placeholder Image -->
-            <div class="w-full h-full bg-slate-800 flex items-center justify-center text-slate-600 group-hover:scale-105 transition-transform duration-700">
-              <Icon name={project.icon} class="w-16 h-16" />
-            </div>
+            {project.image && imageMap[project.image] ? (
+              <img
+                src={imageMap[project.image].src}
+                alt={project.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+            ) : project.icon ? (
+              <div class="w-full h-full bg-slate-800 flex items-center justify-center text-slate-600 group-hover:scale-105 transition-transform duration-700">
+                <Icon name={project.icon} class="w-16 h-16" />
+              </div>
+            ) : null}
           </div>
           <div class="p-8 relative z-20">
             <h3 class={`text-2xl font-bold text-white mb-3 ${project.classes.text} transition-colors`}>{project.title}</h3>
